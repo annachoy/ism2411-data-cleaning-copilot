@@ -23,7 +23,7 @@ def remove_invalid_values(data):
     data = data[data['price'] >= 0]
     data = data[data['quantity'] >= 0]
     return data
-#write the cleaned data to data/processed/sales_data_clean.csv
+#write the cleaned data into data/processed/sales_data_clean.csv
 def save_cleaned_data(data, output_path):
     data.to_csv(output_path, index=False)
 #main function to execute the cleaning steps
