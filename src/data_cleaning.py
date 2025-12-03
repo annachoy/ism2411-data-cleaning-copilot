@@ -39,4 +39,3 @@ def main():
     save_cleaned_data(data, output_path)
 if __name__ == "__main__":
     main()      
-    
