@@ -39,3 +39,26 @@ def main():
     save_cleaned_data(data, output_path)
 if __name__ == "__main__":
     main()      
+
+#remove invalid rows from the data
+def remove_invalidrows(df):
+    df = df[df['price'] >= 0]
+    df = df[df['quantity'] >= 0]
+    return df   
+#handle missing values in the data
+def handle_missingvalues(df):
+    df['price'].fillna(df['price'].mean(), inplace=True)
+    df['quantity'].fillna(0, inplace=True)
+    return df   
+
+if __name__ == "__main__":
+    raw_path = "data/raw/sales_data_raw.csv"
+    cleaned_path = "data/processed/sales_data_clean.csv"
+
+    df_raw = load_data(raw_path)
+    df_clean = handle_missingvalues(df_clean)
+    df_clean = remove_invalidrows(df_clean)
+    df_clean.to_csv(cleaned_path, index=False)
+    print("Cleaning complete. First few rows:")
+    print(df_clean.head())
+
